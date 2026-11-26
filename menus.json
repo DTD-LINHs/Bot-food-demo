@@ -1,0 +1,1232 @@
+[
+  {
+    "image": "image1.jpg",
+    "layout": {
+      "method": "yolo",
+      "rows": 3,
+      "cols": 3
+    },
+    "cells": [
+      {
+        "cell_id": 1,
+        "row": 1,
+        "col": 1,
+        "bbox": [
+          0,
+          103,
+          152,
+          276
+        ],
+        "name": "Sate muối nhuyễn",
+        "price_raw": "17K",
+        "price_vnd": 17000,
+        "price_options_vnd": [
+          17000
+        ]
+      },
+      {
+        "cell_id": 2,
+        "row": 1,
+        "col": 2,
+        "bbox": [
+          152,
+          102,
+          308,
+          276
+        ],
+        "name": "Sate tỏi",
+        "price_raw": "20K",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 3,
+        "row": 1,
+        "col": 3,
+        "bbox": [
+          308,
+          103,
+          463,
+          276
+        ],
+        "name": "Sate mỡ hành",
+        "price_raw": "20K",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 4,
+        "row": 2,
+        "col": 1,
+        "bbox": [
+          0,
+          276,
+          152,
+          459
+        ],
+        "name": "Mỡ hành tỏi phi",
+        "price_raw": "22K",
+        "price_vnd": 22000,
+        "price_options_vnd": [
+          22000
+        ]
+      },
+      {
+        "cell_id": 5,
+        "row": 2,
+        "col": 2,
+        "bbox": [
+          152,
+          276,
+          308,
+          459
+        ],
+        "name": "Sate mỡ hành phi",
+        "price_raw": "22K",
+        "price_vnd": 22000,
+        "price_options_vnd": [
+          22000
+        ]
+      },
+      {
+        "cell_id": 6,
+        "row": 2,
+        "col": 3,
+        "bbox": [
+          308,
+          276,
+          463,
+          459
+        ],
+        "name": "Đầy ụ đặc biệt",
+        "price_raw": "28K",
+        "price_vnd": 28000,
+        "price_options_vnd": [
+          28000
+        ]
+      },
+      {
+        "cell_id": 7,
+        "row": 3,
+        "col": 1,
+        "bbox": [
+          0,
+          459,
+          152,
+          651
+        ],
+        "name": "Truyền thống",
+        "price_raw": "25K",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      },
+      {
+        "cell_id": 8,
+        "row": 3,
+        "col": 2,
+        "bbox": [
+          152,
+          459,
+          308,
+          651
+        ],
+        "name": "Tóp mỡ",
+        "price_raw": "30K",
+        "price_vnd": 30000,
+        "price_options_vnd": [
+          30000
+        ]
+      },
+      {
+        "cell_id": 9,
+        "row": 3,
+        "col": 3,
+        "bbox": [
+          308,
+          459,
+          463,
+          650
+        ],
+        "name": "Đặc biệt",
+        "price_raw": "35K",
+        "price_vnd": 35000,
+        "price_options_vnd": [
+          35000
+        ]
+      }
+    ]
+  },
+  {
+    "image": "image2.jpg",
+    "layout": {
+      "method": "yolo",
+      "rows": 4,
+      "cols": 3
+    },
+    "cells": [
+      {
+        "cell_id": 1,
+        "row": 1,
+        "col": 1,
+        "bbox": [
+          46,
+          72,
+          145,
+          177
+        ],
+        "name": "TRỘN GÁNH",
+        "price_raw": null,
+        "price_vnd": null,
+        "price_options_vnd": []
+      },
+      {
+        "cell_id": 2,
+        "row": 1,
+        "col": 2,
+        "bbox": [
+          145,
+          72,
+          244,
+          177
+        ],
+        "name": "TRỘN TÓP MỠ",
+        "price_raw": null,
+        "price_vnd": null,
+        "price_options_vnd": []
+      },
+      {
+        "cell_id": 3,
+        "row": 1,
+        "col": 3,
+        "bbox": [
+          244,
+          72,
+          343,
+          177
+        ],
+        "name": "TRỘN SATE TỎI",
+        "price_raw": null,
+        "price_vnd": null,
+        "price_options_vnd": []
+      },
+      {
+        "cell_id": 4,
+        "row": 2,
+        "col": 1,
+        "bbox": [
+          46,
+          177,
+          145,
+          282
+        ],
+        "name": "SATE MUỐI TẮC",
+        "price_raw": null,
+        "price_vnd": null,
+        "price_options_vnd": []
+      },
+      {
+        "cell_id": 5,
+        "row": 2,
+        "col": 2,
+        "bbox": [
+          145,
+          177,
+          244,
+          282
+        ],
+        "name": "MUỐI TẮC",
+        "price_raw": null,
+        "price_vnd": null,
+        "price_options_vnd": []
+      },
+      {
+        "cell_id": 6,
+        "row": 2,
+        "col": 3,
+        "bbox": [
+          244,
+          177,
+          343,
+          282
+        ],
+        "name": "TRỘN TỎI",
+        "price_raw": null,
+        "price_vnd": null,
+        "price_options_vnd": []
+      },
+      {
+        "cell_id": 7,
+        "row": 3,
+        "col": 1,
+        "bbox": [
+          46,
+          282,
+          145,
+          387
+        ],
+        "name": "SATE TỎI HÀNH PHI",
+        "price_raw": null,
+        "price_vnd": null,
+        "price_options_vnd": []
+      },
+      {
+        "cell_id": 8,
+        "row": 3,
+        "col": 2,
+        "bbox": [
+          145,
+          282,
+          244,
+          387
+        ],
+        "name": "TỎI HÀNH PHI",
+        "price_raw": null,
+        "price_vnd": null,
+        "price_options_vnd": []
+      },
+      {
+        "cell_id": 9,
+        "row": 3,
+        "col": 3,
+        "bbox": [
+          244,
+          282,
+          343,
+          387
+        ],
+        "name": "SATE HÀNH PHI",
+        "price_raw": null,
+        "price_vnd": null,
+        "price_options_vnd": []
+      },
+      {
+        "cell_id": 10,
+        "row": 4,
+        "col": 1,
+        "bbox": [
+          46,
+          387,
+          145,
+          492
+        ],
+        "name": "TRỘN HÀNH PHI",
+        "price_raw": null,
+        "price_vnd": null,
+        "price_options_vnd": []
+      },
+      {
+        "cell_id": 11,
+        "row": 4,
+        "col": 2,
+        "bbox": [
+          145,
+          387,
+          244,
+          491
+        ],
+        "name": "BÁNH TRÁNG CUỐN",
+        "price_raw": null,
+        "price_vnd": null,
+        "price_options_vnd": []
+      },
+      {
+        "cell_id": 12,
+        "row": 4,
+        "col": 3,
+        "bbox": [
+          244,
+          387,
+          343,
+          493
+        ],
+        "name": "CUỐN BƠ",
+        "price_raw": null,
+        "price_vnd": null,
+        "price_options_vnd": []
+      }
+    ]
+  },
+  {
+    "image": "image3.jpg",
+    "layout": {
+      "method": "yolo",
+      "rows": 3,
+      "cols": 2
+    },
+    "cells": [
+      {
+        "cell_id": 1,
+        "row": 1,
+        "col": 1,
+        "bbox": [
+          14,
+          117,
+          241,
+          285
+        ],
+        "name": "TRỘN SATE TRUYỀN THỐNG",
+        "price_raw": "20.000",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 2,
+        "row": 1,
+        "col": 2,
+        "bbox": [
+          241,
+          115,
+          467,
+          287
+        ],
+        "name": "TRỘN THỊT BĂM",
+        "price_raw": "25.000",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      },
+      {
+        "cell_id": 3,
+        "row": 2,
+        "col": 1,
+        "bbox": [
+          14,
+          285,
+          241,
+          455
+        ],
+        "name": "TRỘN TÓP MỠ",
+        "price_raw": "25.000 - 30.000",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000,
+          30000
+        ]
+      },
+      {
+        "cell_id": 4,
+        "row": 2,
+        "col": 2,
+        "bbox": [
+          241,
+          287,
+          467,
+          456
+        ],
+        "name": "TRỘN TÓP MỠ - THỊT BĂM",
+        "price_raw": "30.000 - 35.000",
+        "price_vnd": 30000,
+        "price_options_vnd": [
+          30000,
+          35000
+        ]
+      },
+      {
+        "cell_id": 5,
+        "row": 3,
+        "col": 1,
+        "bbox": [
+          14,
+          455,
+          241,
+          619
+        ],
+        "name": "TRỘN TÓP MỠ - KHÔ BÒ GIÒN",
+        "price_raw": "35.000 - 40.000",
+        "price_vnd": 35000,
+        "price_options_vnd": [
+          35000,
+          40000
+        ]
+      },
+      {
+        "cell_id": 6,
+        "row": 3,
+        "col": 2,
+        "bbox": [
+          241,
+          456,
+          467,
+          619
+        ],
+        "name": "TRỘN FULL TOPPING",
+        "price_raw": "35.000 - 40.000",
+        "price_vnd": 35000,
+        "price_options_vnd": [
+          35000,
+          40000
+        ]
+      }
+    ]
+  },
+  {
+    "image": "image4.jpg",
+    "layout": {
+      "method": "yolo",
+      "rows": 3,
+      "cols": 2
+    },
+    "cells": [
+      {
+        "cell_id": 1,
+        "row": 1,
+        "col": 1,
+        "bbox": [
+          23,
+          117,
+          244,
+          284
+        ],
+        "name": "CUỐN TRỘN MỠ HÀNH",
+        "price_raw": "25.000",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      },
+      {
+        "cell_id": 2,
+        "row": 1,
+        "col": 2,
+        "bbox": [
+          244,
+          115,
+          464,
+          282
+        ],
+        "name": "CUỐN TRỘN THỊT BĂM",
+        "price_raw": "30.000",
+        "price_vnd": 30000,
+        "price_options_vnd": [
+          30000
+        ]
+      },
+      {
+        "cell_id": 3,
+        "row": 2,
+        "col": 1,
+        "bbox": [
+          23,
+          284,
+          244,
+          451
+        ],
+        "name": "CUỐN TRỘN TÓP MỠ - THỊT BĂM",
+        "price_raw": "30.000",
+        "price_vnd": 30000,
+        "price_options_vnd": [
+          30000
+        ]
+      },
+      {
+        "cell_id": 4,
+        "row": 2,
+        "col": 2,
+        "bbox": [
+          244,
+          282,
+          464,
+          451
+        ],
+        "name": "CUỐN TRỘN TÓP MỠ - KHÔ BÒ GIÒN",
+        "price_raw": "35.000",
+        "price_vnd": 35000,
+        "price_options_vnd": [
+          35000
+        ]
+      },
+      {
+        "cell_id": 5,
+        "row": 3,
+        "col": 1,
+        "bbox": [
+          23,
+          451,
+          244,
+          617
+        ],
+        "name": "CUỘN LÒNG ĐÀO SỐT ME",
+        "price_raw": "30.000",
+        "price_vnd": 30000,
+        "price_options_vnd": [
+          30000
+        ]
+      },
+      {
+        "cell_id": 6,
+        "row": 3,
+        "col": 2,
+        "bbox": [
+          244,
+          451,
+          464,
+          619
+        ],
+        "name": "ĐÒ CUỘN BƠ THẬP CẨM",
+        "price_raw": "25.000 - 30.000",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000,
+          30000
+        ]
+      }
+    ]
+  },
+  {
+    "image": "image6.jpg",
+    "layout": {
+      "method": "yolo",
+      "rows": 3,
+      "cols": 3
+    },
+    "cells": [
+      {
+        "cell_id": 1,
+        "row": 1,
+        "col": 1,
+        "bbox": [
+          8,
+          120,
+          157,
+          281
+        ],
+        "name": "CUỐN BƠ SỐT BÒ",
+        "price_raw": "25K",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      },
+      {
+        "cell_id": 2,
+        "row": 1,
+        "col": 2,
+        "bbox": [
+          157,
+          120,
+          306,
+          281
+        ],
+        "name": "CUỐN TRẮNG SỐT BÒ",
+        "price_raw": "20K",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 3,
+        "row": 1,
+        "col": 3,
+        "bbox": [
+          306,
+          126,
+          456,
+          283
+        ],
+        "name": "CHẤM SỐT CAY",
+        "price_raw": "20K",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 4,
+        "row": 2,
+        "col": 1,
+        "bbox": [
+          8,
+          281,
+          157,
+          440
+        ],
+        "name": "PHƠI SƯƠNG SATE TỎI",
+        "price_raw": "25K",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      },
+      {
+        "cell_id": 5,
+        "row": 2,
+        "col": 2,
+        "bbox": [
+          157,
+          281,
+          306,
+          441
+        ],
+        "name": "PHƠI SƯƠNG SATE CAY",
+        "price_raw": "20K",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 6,
+        "row": 2,
+        "col": 3,
+        "bbox": [
+          306,
+          283,
+          456,
+          440
+        ],
+        "name": "PHƠI SƯƠNG SATE HÀNH PHI",
+        "price_raw": "20K",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 7,
+        "row": 3,
+        "col": 1,
+        "bbox": [
+          8,
+          440,
+          157,
+          598
+        ],
+        "name": "MUỐI TỎI",
+        "price_raw": "20K",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 8,
+        "row": 3,
+        "col": 2,
+        "bbox": [
+          157,
+          441,
+          306,
+          599
+        ],
+        "name": "THÊM TÓP MỠ",
+        "price_raw": "5K-10K",
+        "price_vnd": 5000,
+        "price_options_vnd": [
+          5000,
+          10000
+        ]
+      },
+      {
+        "cell_id": 9,
+        "row": 3,
+        "col": 3,
+        "bbox": [
+          306,
+          440,
+          456,
+          596
+        ],
+        "name": "THÊM KHÔ BÒ",
+        "price_raw": "5K",
+        "price_vnd": 5000,
+        "price_options_vnd": [
+          5000
+        ]
+      }
+    ]
+  },
+  {
+    "image": "image7.jpg",
+    "layout": {
+      "method": "yolo",
+      "rows": 3,
+      "cols": 2
+    },
+    "cells": [
+      {
+        "cell_id": 1,
+        "row": 1,
+        "col": 1,
+        "bbox": [
+          3,
+          153,
+          212,
+          326
+        ],
+        "name": "BÁNH TRÁNG TRỘN",
+        "price_raw": "20K",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 2,
+        "row": 1,
+        "col": 2,
+        "bbox": [
+          212,
+          155,
+          420,
+          328
+        ],
+        "name": "BÁNH TRÁNG TRỘN TOP MỠ",
+        "price_raw": "25K",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      },
+      {
+        "cell_id": 3,
+        "row": 2,
+        "col": 1,
+        "bbox": [
+          3,
+          326,
+          212,
+          496
+        ],
+        "name": "BÁNH TRÁNG CUỐN",
+        "price_raw": "25K",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      },
+      {
+        "cell_id": 4,
+        "row": 2,
+        "col": 2,
+        "bbox": [
+          212,
+          328,
+          420,
+          498
+        ],
+        "name": "BÁNH TRÁNG CUỐN TOP MỠ",
+        "price_raw": "30K",
+        "price_vnd": 30000,
+        "price_options_vnd": [
+          30000
+        ]
+      },
+      {
+        "cell_id": 5,
+        "row": 3,
+        "col": 1,
+        "bbox": [
+          3,
+          496,
+          212,
+          663
+        ],
+        "name": "BÁNH TRÁNG NƯỚNG",
+        "price_raw": "15K",
+        "price_vnd": 15000,
+        "price_options_vnd": [
+          15000
+        ]
+      },
+      {
+        "cell_id": 6,
+        "row": 3,
+        "col": 2,
+        "bbox": [
+          212,
+          498,
+          420,
+          664
+        ],
+        "name": "BÁNH MÌ NƯỚNG",
+        "price_raw": "15K",
+        "price_vnd": 15000,
+        "price_options_vnd": [
+          15000
+        ]
+      }
+    ]
+  },
+  {
+    "image": "image8.jpg",
+    "layout": {
+      "method": "yolo",
+      "rows": 2,
+      "cols": 3
+    },
+    "cells": [
+      {
+        "cell_id": 1,
+        "row": 1,
+        "col": 1,
+        "bbox": [
+          8,
+          82,
+          152,
+          318
+        ],
+        "name": "CƠM KIM CHI THỊT NƯỚNG",
+        "price_raw": "35K",
+        "price_vnd": 35000,
+        "price_options_vnd": [
+          35000
+        ]
+      },
+      {
+        "cell_id": 2,
+        "row": 1,
+        "col": 2,
+        "bbox": [
+          152,
+          83,
+          295,
+          319
+        ],
+        "name": "CƠM KIM CHI THỊT XÀO",
+        "price_raw": "35K",
+        "price_vnd": 35000,
+        "price_options_vnd": [
+          35000
+        ]
+      },
+      {
+        "cell_id": 3,
+        "row": 1,
+        "col": 3,
+        "bbox": [
+          295,
+          83,
+          439,
+          319
+        ],
+        "name": "BÚN THỊT XÀO CHẢ GIÒ",
+        "price_raw": "35K",
+        "price_vnd": 35000,
+        "price_options_vnd": [
+          35000
+        ]
+      },
+      {
+        "cell_id": 4,
+        "row": 2,
+        "col": 1,
+        "bbox": [
+          8,
+          318,
+          152,
+          555
+        ],
+        "name": "BÚN THỊT NƯỚNG",
+        "price_raw": "35K",
+        "price_vnd": 35000,
+        "price_options_vnd": [
+          35000
+        ]
+      },
+      {
+        "cell_id": 5,
+        "row": 2,
+        "col": 2,
+        "bbox": [
+          152,
+          319,
+          295,
+          555
+        ],
+        "name": "BÁNH TRÁNG LỤI MẮM ME",
+        "price_raw": "25K",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      },
+      {
+        "cell_id": 6,
+        "row": 2,
+        "col": 3,
+        "bbox": [
+          295,
+          319,
+          439,
+          556
+        ],
+        "name": "BÁNH TRÁNG CUỐN TRỨNG CÚT",
+        "price_raw": "25K",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      }
+    ]
+  },
+  {
+    "image": "image9.jpg",
+    "layout": {
+      "method": "yolo",
+      "rows": 3,
+      "cols": 2
+    },
+    "cells": [
+      {
+        "cell_id": 1,
+        "row": 1,
+        "col": 1,
+        "bbox": [
+          19,
+          234,
+          195,
+          382
+        ],
+        "name": "Bánh Tráng Chấm Muối Sệt",
+        "price_raw": "20.000đ/phần",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 2,
+        "row": 1,
+        "col": 2,
+        "bbox": [
+          195,
+          240,
+          370,
+          386
+        ],
+        "name": "Bánh Tráng Cuốn Bơ Tóp Mỡ",
+        "price_raw": "25K - 30K",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000,
+          30000
+        ]
+      },
+      {
+        "cell_id": 3,
+        "row": 2,
+        "col": 1,
+        "bbox": [
+          19,
+          382,
+          195,
+          533
+        ],
+        "name": "Bánh Phơi Sương Trộn + Top Mỡ",
+        "price_raw": "25K",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      },
+      {
+        "cell_id": 4,
+        "row": 2,
+        "col": 2,
+        "bbox": [
+          195,
+          386,
+          370,
+          536
+        ],
+        "name": "Cơm Cháy Chà Bông Mỡ Hành",
+        "price_raw": "20K - 25K",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000,
+          25000
+        ]
+      },
+      {
+        "cell_id": 5,
+        "row": 3,
+        "col": 1,
+        "bbox": [
+          19,
+          533,
+          195,
+          687
+        ],
+        "name": "Bánh Trộn Sợi TRUYỀN THỐNG",
+        "price_raw": "15K",
+        "price_vnd": 15000,
+        "price_options_vnd": [
+          15000
+        ]
+      },
+      {
+        "cell_id": 6,
+        "row": 3,
+        "col": 2,
+        "bbox": [
+          195,
+          536,
+          370,
+          691
+        ],
+        "name": "Thêm Tóp Mỡ",
+        "price_raw": "5K/Bịch",
+        "price_vnd": 5000,
+        "price_options_vnd": [
+          5000
+        ]
+      }
+    ]
+  },
+  {
+    "image": "image10.jpg",
+    "layout": {
+      "method": "yolo",
+      "rows": 4,
+      "cols": 2
+    },
+    "cells": [
+      {
+        "cell_id": 1,
+        "row": 1,
+        "col": 1,
+        "bbox": [
+          0,
+          158,
+          177,
+          275
+        ],
+        "name": "Bánh tráng trộn",
+        "price_raw": "20k",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 2,
+        "row": 1,
+        "col": 2,
+        "bbox": [
+          177,
+          158,
+          398,
+          276
+        ],
+        "name": "Bánh tráng trộn tóp mỡ",
+        "price_raw": "25k",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      },
+      {
+        "cell_id": 3,
+        "row": 2,
+        "col": 1,
+        "bbox": [
+          0,
+          275,
+          177,
+          396
+        ],
+        "name": "Bánh tráng cuốn",
+        "price_raw": "25k",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      },
+      {
+        "cell_id": 4,
+        "row": 2,
+        "col": 2,
+        "bbox": [
+          177,
+          276,
+          398,
+          396
+        ],
+        "name": "Bánh tráng cuốn tóp mỡ",
+        "price_raw": "30k",
+        "price_vnd": 30000,
+        "price_options_vnd": [
+          30000
+        ]
+      },
+      {
+        "cell_id": 5,
+        "row": 3,
+        "col": 1,
+        "bbox": [
+          0,
+          396,
+          177,
+          517
+        ],
+        "name": "Bánh tráng phơi sương chấm",
+        "price_raw": "25k",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      },
+      {
+        "cell_id": 6,
+        "row": 3,
+        "col": 2,
+        "bbox": [
+          177,
+          396,
+          398,
+          517
+        ],
+        "name": "Bánh tráng phơi sương tóp mỡ chấm",
+        "price_raw": "30k",
+        "price_vnd": 30000,
+        "price_options_vnd": [
+          30000
+        ]
+      },
+      {
+        "cell_id": 7,
+        "row": 4,
+        "col": 1,
+        "bbox": [
+          0,
+          517,
+          177,
+          634
+        ],
+        "name": "Bánh tráng nướng",
+        "price_raw": "15k",
+        "price_vnd": 15000,
+        "price_options_vnd": [
+          15000
+        ]
+      },
+      {
+        "cell_id": 8,
+        "row": 4,
+        "col": 2,
+        "bbox": [
+          177,
+          517,
+          398,
+          638
+        ],
+        "name": "Bánh mì nướng",
+        "price_raw": "15k",
+        "price_vnd": 15000,
+        "price_options_vnd": [
+          15000
+        ]
+      }
+    ]
+  }
+]

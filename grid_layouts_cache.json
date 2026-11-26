@@ -1,0 +1,101 @@
+{
+  "image1.jpg": {
+    "is_grid": true,
+    "rows": 3,
+    "cols": 3,
+    "roi_norm": [
+      0.0,
+      0.2,
+      1.0,
+      0.9
+    ]
+  },
+  "image6.jpg": {
+    "is_grid": true,
+    "rows": 3,
+    "cols": 3,
+    "roi_norm": [
+      0.05,
+      0.18,
+      0.95,
+      0.85
+    ]
+  },
+  "image8.jpg": {
+    "is_grid": true,
+    "rows": 2,
+    "cols": 3,
+    "roi_norm": [
+      0.05,
+      0.2,
+      0.95,
+      0.75
+    ]
+  },
+  "image2.jpg": {
+    "is_grid": true,
+    "rows": 4,
+    "cols": 3,
+    "roi_norm": [
+      0.1,
+      0.2,
+      0.9,
+      0.9
+    ]
+  },
+  "image3.jpg": {
+    "is_grid": true,
+    "rows": 3,
+    "cols": 2,
+    "roi_norm": [
+      0.02,
+      0.17,
+      0.98,
+      0.93
+    ]
+  },
+  "image4.jpg": {
+    "is_grid": true,
+    "rows": 2,
+    "cols": 3,
+    "roi_norm": [
+      0.02,
+      0.17,
+      0.98,
+      0.93
+    ]
+  },
+  "image7.jpg": {
+    "is_grid": true,
+    "rows": 3,
+    "cols": 2,
+    "roi_norm": [
+      0.0,
+      0.2,
+      1.0,
+      0.9
+    ]
+  },
+  "image9.jpg": {
+    "is_grid": true,
+    "rows": 3,
+    "cols": 2,
+    "roi_norm": [
+      0.0,
+      0.15,
+      1.0,
+      0.9
+    ]
+  },
+  "image10.jpg": {
+    "is_grid": true,
+    "rows": 3,
+    "cols": 2,
+    "roi_norm": [
+      0.0,
+      0.2,
+      1.0,
+      0.9
+    ]
+  }
+}

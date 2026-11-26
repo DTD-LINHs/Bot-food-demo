@@ -1,0 +1,7 @@
+opencv-python
+numpy
+openai
+python-dotenv
+ultralytics
+# CLIP cho YOLO-World (ultralytics thường tự cài khi chạy lần đầu)
+git+https://github.com/ultralytics/CLIP.git
