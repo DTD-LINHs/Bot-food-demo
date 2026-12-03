@@ -3,3 +3,6 @@ __pycache__/
 outputs/
 _archive/
 models/clip/
+# Poster menu chính thức: KHÔNG đưa lên repo public (chỉ giữ 10 poster mẫu image*.jpg đã có sẵn)
+data/posters/*
+!data/posters/image*.jpg
