@@ -11,6 +11,24 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
 # Model đọc ảnh (đổi qua biến môi trường VLM_MODEL). gpt-4.1 đọc tên món chính xác nhất trong các model đã thử
+def imread(path, flags=cv2.IMREAD_COLOR):
+    """cv2.imread không mở được đường dẫn có dấu tiếng Việt trên Windows ('MENU BÁNH 1.png') -> đọc bytes rồi decode."""
+    try:
+        data = np.fromfile(str(path), dtype=np.uint8)
+    except OSError:
+        return None
+    return cv2.imdecode(data, flags) if data.size else None
+
+
+def imwrite(path, img, params=None) -> bool:
+    """Ghi ảnh, hỗ trợ đường dẫn có dấu tiếng Việt (cv2.imwrite trên Windows thì không)."""
+    ext = Path(path).suffix or ".jpg"
+    ok, buf = cv2.imencode(ext, img, params or [])
+    if ok:
+        buf.tofile(str(path))
+    return bool(ok)
+
+
 VLM_MODEL = os.environ.get("VLM_MODEL", "gpt-4.1")
 
 
@@ -589,6 +607,77 @@ def read_all_marked(client: OpenAI, img_bgr, cells: list[dict], workers: int = 4
         return {cid: info for cid, info in ex.map(job, cells) if info is not None}
 
 
+COUNT_PROMPT = (
+    "Đây là poster menu/bảng giá. Đếm số MÓN được bán trên poster: mỗi món là một sản phẩm có ảnh và giá riêng "
+    "(thường mỗi món có đúng 1 nhãn giá). Không tính tiêu đề, logo, banner khuyến mãi, ảnh trang trí.\n"
+    'Chỉ trả về JSON: {"count": <số nguyên>}'
+)
+
+
+def count_items_vlm(client: OpenAI, img_bgr) -> int | None:
+    s = min(1.0, 1400 / max(img_bgr.shape[:2]))
+    small = cv2.resize(img_bgr, None, fx=s, fy=s, interpolation=cv2.INTER_AREA) if s < 1 else img_bgr
+    try:
+        return int(_chat_json(client, [{"type": "text", "text": COUNT_PROMPT}, _img_part(small)]).get("count"))
+    except Exception as e:
+        print(f"   [!] Lỗi đếm số món: {e}")
+        return None
+
+
+LABEL_PROMPT = (
+    "Đây là NHÃN của 1 món trong menu (thường nền đỏ chữ trắng): gồm TÊN món và GIÁ.\n"
+    "Chép ĐÚNG NHƯ IN từng chữ và dấu tiếng Việt, ghép đủ các dòng của tên. price CHỈ chứa số tiền như in "
+    "(vd '25K', '79K/HŨ', '20K - 25K'); phần chữ khác (vd 'HŨ 700GR', '*10') để trong tên. Không có giá thì null.\n"
+    'Chỉ trả về JSON: {"name": "...", "price": "... hoặc null"}'
+)
+
+
+def read_labels(client: OpenAI, img_bgr, cells: list[dict], workers: int = 4) -> dict[int, dict]:
+    """Đọc tên/giá thẳng từ ảnh cắt của nhãn (đã biết chính xác vị trí) -> không lẫn chữ in trên bao bì."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    h, w = img_bgr.shape[:2]
+
+    def job(c):
+        x1, y1, x2, y2 = c["label_bbox"]
+        px, py = int(0.04 * (x2 - x1)), int(0.15 * (y2 - y1))
+        crop = img_bgr[max(0, y1 - py):min(h, y2 + py), max(0, x1 - px):min(w, x2 + px)]
+        f = max(1.0, 160 / max(1, crop.shape[0]))
+        if f > 1:
+            crop = cv2.resize(crop, None, fx=f, fy=f, interpolation=cv2.INTER_CUBIC)
+        try:
+            data = _chat_json(client, [{"type": "text", "text": LABEL_PROMPT}, _img_part(crop)])
+        except Exception as e:
+            print(f"   [!] Lỗi đọc nhãn món {c['cell_id']}: {e}")
+            return c["cell_id"], None
+        return c["cell_id"], ({"name": data["name"], "price_raw": data.get("price")} if data.get("name") else None)
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        return {cid: info for cid, info in ex.map(job, cells) if info}
+
+
+def choose_cells(client: OpenAI, img_bgr) -> tuple[list[dict] | None, str]:
+    """Ô món từ 3 cách độc lập: YOLO (bắt ảnh món ăn), khung ảnh trên nền trơn (bắt cả gói hàng), nhãn giá đỏ
+    (mẫu menu có nhãn đỏ dưới mỗi món). Chỉ có YOLO, hoặc YOLO = khung ảnh -> YOLO
+    như trước. Còn lại: VLM đếm số món có giá, chọn cách ra đúng số đó (ưu tiên nhãn > YOLO > khung ảnh)."""
+    from yolo_cells import detect_label_cells, detect_tile_cells
+
+    cand = {"labels": detect_label_cells(img_bgr), "yolo": detect_cells_yolo(img_bgr), "tiles": detect_tile_cells(img_bgr)}
+    cnt = {k: len(v or []) for k, v in cand.items()}
+    if not cnt["labels"] and (not cnt["tiles"] or cnt["yolo"] == cnt["tiles"]):
+        return cand["yolo"], "yolo"
+    n = count_items_vlm(client, img_bgr)
+    print(f"   nhãn giá {cnt['labels']} ô, YOLO {cnt['yolo']} ô, khung ảnh {cnt['tiles']} ô, VLM đếm {n} món")
+    for k in ("labels", "yolo", "tiles"):
+        if cnt[k] and cnt[k] == n:
+            return cand[k], k
+    print("   [!] Không cách nào khớp số món VLM đếm -> CẦN KIỂM TRA ảnh grid và sửa tay")
+    for k in ("yolo", "labels", "tiles"):
+        if cand[k]:
+            return cand[k], k
+    return None, "yolo"
+
+
 def detect_cells_yolo(img_bgr) -> list[dict] | None:
     """Ô món từ YOLO-World; None nếu chưa cài ultralytics hoặc YOLO không tìm đủ món."""
     try:
@@ -629,11 +718,20 @@ PRICE_RE = re.compile(
 )
 
 
+PRICE_WITH_UNIT_RE = re.compile(rf"\d[\d.,]*\s*{_UNIT}(?![a-zà-ỹ])", re.IGNORECASE)
+
+
 def split_name_price(name, price_raw):
     """VLM đôi khi để phần cuối tên lẫn vào giá (vd price 'MẮM ME 25K').
     Giữ trong price_raw đúng phần số tiền, chữ còn lại nối vào cuối tên."""
     if not price_raw:
-        return name, price_raw
+        # Ngược lại: giá dính trong tên, ô giá trống (vd 'COMBO 3 MÓN 59K *10').
+        # Chỉ nhận số CÓ đơn vị tiền (K/đ/nghìn) để không cắt nhầm số thuộc tên món.
+        m = PRICE_WITH_UNIT_RE.search(str(name or ""))
+        if not m:
+            return name, price_raw
+        rest = re.sub(r"\s+", " ", (name[:m.start()] + " " + name[m.end():])).strip(" -:|,.")
+        return rest or name, m.group(0).strip()
     s = str(price_raw)
     m = PRICE_RE.search(s)
     if not m:
@@ -647,6 +745,8 @@ def split_name_price(name, price_raw):
 
 def _apply_info(cell: dict, info: dict) -> None:
     name, price_raw = split_name_price(info.get("name"), info.get("price_raw"))
+    if name:
+        name = re.sub(r"\s+", " ", str(name)).strip()  # VLM hay giữ xuống dòng của nhãn nhiều dòng
     cell["name"] = name
     cell["price_raw"] = price_raw
     cell["price_vnd"] = normalize_price_vnd(price_raw)
@@ -701,17 +801,17 @@ def run_for_image(
     method: str = "auto",
 ) -> dict:
     """method: 'auto' (YOLO trước, không được thì chia lưới), 'yolo', hoặc 'grid'."""
-    img = cv2.imread(str(img_path))
+    img = imread(str(img_path))
     if img is None:
         raise FileNotFoundError(f"Không mở được ảnh: {img_path}")
     h, w = img.shape[:2]
 
     cells = None
     if method in ("auto", "yolo"):
-        cells = detect_cells_yolo(img)
+        cells, how = choose_cells(client, img) if method == "auto" else (detect_cells_yolo(img), "yolo")
         if cells:
             layout = {
-                "method": "yolo",
+                "method": how,
                 "rows": max(c["row"] for c in cells),
                 "cols": max(c["col"] for c in cells),
             }
@@ -734,8 +834,11 @@ def run_for_image(
         cells = build_grid_boxes(w, h, layout["rows"], layout["cols"], roi)
 
     vis = img.copy()
-    use_yolo = layout.get("method") == "yolo"
-    batch = read_all_marked(client, img, cells) if use_yolo else {}
+    use_yolo = layout.get("method") in ("yolo", "tiles", "labels")  # cả 3 đều có dish_bbox cho từng món
+    if layout.get("method") == "labels":
+        batch = read_labels(client, img, cells)
+    else:
+        batch = read_all_marked(client, img, cells) if use_yolo else {}
 
     for cell in cells:
         x1, y1, x2, y2 = cell["bbox"]
@@ -775,11 +878,12 @@ def run_for_image(
 
     if vis_out:
         vis_out.parent.mkdir(parents=True, exist_ok=True)
-        cv2.imwrite(str(vis_out), vis)
+        imwrite(str(vis_out), vis)
 
     for c in cells:
         c.pop("dish_bbox", None)  # chỉ dùng nội bộ, giữ format output gọn
         c.pop("side", None)
+        c.pop("label_bbox", None)
     return {"image": img_path.name, "layout": layout, "cells": cells}
 
 

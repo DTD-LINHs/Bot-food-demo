@@ -20,7 +20,7 @@ import cv2
 import numpy as np
 from openai import OpenAI
 
-from grid_extract import cell_price_options
+from grid_extract import cell_price_options, imread, imwrite
 from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parent / ".env")
@@ -52,7 +52,7 @@ class MenuIndex:
         self.bf = cv2.BFMatcher(cv2.NORM_HAMMING)
         self.menus = {}
         for m in data:
-            img = cv2.imread(str(posters_dir / m["image"]))
+            img = imread(str(posters_dir / m["image"]))
             if img is None or not m.get("cells"):
                 continue
             kp, des = self.orb.detectAndCompute(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), None)
@@ -340,7 +340,7 @@ def recognize_marks_batch(client: OpenAI, order_bgr, marked: dict[int, np.ndarra
 def read_order(client: OpenAI, index: MenuIndex, img_path: Path, vis_out: Path | None = None,
                match: tuple | None = None) -> dict:
     """match: kết quả index.match(ảnh) đã tính sẵn (để khỏi chạy ORB 2 lần khi gọi từ process_order)."""
-    order = cv2.imread(str(img_path))
+    order = imread(str(img_path))
     if order is None:
         raise FileNotFoundError(img_path)
     menu_name, H, inliers = match if match is not None else index.match(order)
@@ -408,7 +408,7 @@ def read_order(client: OpenAI, index: MenuIndex, img_path: Path, vis_out: Path |
             if it:
                 cv2.putText(vis, f"x{it['qty']}", (x1 + 6, y1 + 26), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 0, 0), 2)
         vis_out.parent.mkdir(parents=True, exist_ok=True)
-        cv2.imwrite(str(vis_out), vis)
+        imwrite(str(vis_out), vis)
 
     return {
         "image": img_path.name,

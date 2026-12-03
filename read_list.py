@@ -23,7 +23,7 @@ from dotenv import load_dotenv
 
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
-from grid_extract import cell_price_options, normalize_price_vnd
+from grid_extract import cell_price_options, imread, normalize_price_vnd
 
 BASE_DIR = Path(__file__).resolve().parent
 MENU_JSON = BASE_DIR / "menus.json"
@@ -65,7 +65,7 @@ def _sampling_kwargs() -> dict:
 def transcribe(client: OpenAI, img_path: Path, vocab: list[str] | None = None,
                max_side: int = 2000) -> tuple[str, list[dict]]:
     """Trả (kind, items). kind: 'handwritten_list' | 'printed_menu' | 'other'."""
-    img = cv2.imread(str(img_path))
+    img = imread(str(img_path))
     if img is None:
         raise FileNotFoundError(img_path)
     s = min(1.0, max_side / max(img.shape[:2]))

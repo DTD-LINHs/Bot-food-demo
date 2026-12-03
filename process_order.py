@@ -25,6 +25,7 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
 from read_list import read_list_order
+from grid_extract import imread
 from read_marks import MENU_JSON, MIN_INLIERS, MenuIndex, read_order
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -108,7 +109,7 @@ def _reply(res: dict) -> str:
 
 def process_order(img_path: str | Path, vis_out: Path | None = None) -> dict:
     img_path = Path(img_path)
-    img = cv2.imread(str(img_path))
+    img = imread(str(img_path))
     if img is None:
         raise FileNotFoundError(img_path)
     client, index = _get_client(), _get_index()

@@ -72,6 +72,24 @@ Chạy `python grid_extract.py` không kèm tên file thì script setup lại **
 - Không cần tắt bật lại `app.py`: lần tính tiền tiếp theo sẽ tự nạp lại `menus.json`.
 - Hai ô bị đọc ra cùng tên thì script tự đọc lại riêng hai ô đó. Nếu vẫn trùng, script in cảnh báo `[!] Tên món trùng`, khi đó sửa tay như trên.
 
+### Sửa ô menu bằng giao diện
+
+Setup tự động chưa đúng với mọi mẫu poster: menu nhiều chữ hoặc hình trang trí có thể bị chia ô sai. Khi đó dùng trang sửa ô:
+
+1. Chạy `python app.py`, mở http://127.0.0.1:8000/menus (hoặc bấm **✏️ Sửa ô menu** ở trang tính tiền).
+2. Chọn poster. Dấu ✓ là menu đã có trong hệ thống.
+3. Với poster chưa setup, bấm **Tự chia ô + đọc tên** (30–60 giây) để có bản đề xuất. **Tự chia ô** chỉ chia ô, nhanh hơn.
+4. Sửa ô trên ảnh:
+   - kéo trên vùng trống để vẽ ô mới;
+   - kéo ô để di chuyển, kéo 4 góc để đổi cỡ;
+   - phím Delete để xoá ô.
+
+   Mỗi ô nên bao cả ảnh món, tên và giá.
+5. Sửa tên và giá ở bảng bên phải, hoặc bấm **Đọc lại tên/giá** để GPT đọc lại từ đúng ô đó.
+6. Bấm **Lưu**. Trang đánh số ô lại theo thứ tự đọc rồi ghi vào `menus.json`. Trang tính tiền dùng được ngay, không cần khởi động lại.
+
+Mỗi lần lưu, bản `menus.json` trước đó được giữ ở `_archive/menus_autobackup.json`. Lưu khi không còn ô nào thì menu bị gỡ khỏi hệ thống.
+
 Lưu ý: ảnh poster phải giữ nguyên trong `data/posters/`. Bước đọc đơn cần ảnh gốc để so với ảnh khách gửi.
 
 ## 4. Đọc đơn hàng

@@ -1,6 +1,6 @@
 """Giao diện demo Bot food: nạp ảnh đơn hàng -> danh sách món đã order + tổng tiền.
 
-Chạy:  python app.py      rồi mở http://127.0.0.1:8000
+Chạy:  python app.py      rồi mở http://127.0.0.1:8000  (sửa ô menu: http://127.0.0.1:8000/menus)
 (Key OpenAI lấy từ .env như các script khác.)
 """
 import base64
@@ -12,6 +12,7 @@ import uvicorn
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse
 
+from menu_editor import router as menu_router
 from process_order import IMG_EXTS, _get_client, _get_index, process_order
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -20,6 +21,7 @@ VIS_DIR = BASE_DIR / "outputs" / "vis_debug" / "web"
 SAMPLE_DIRS = ["phone_annotated", "handwritten_orders"]
 
 app = FastAPI(title="Bot food demo")
+app.include_router(menu_router)  # trang sửa ô menu: /menus
 
 
 @app.on_event("startup")
@@ -121,7 +123,7 @@ details img{width:100%;border-radius:8px;border:1px solid var(--line);margin-top
 .err{color:#b91c1c}
 </style></head>
 <body>
-<header><h1>🍜 Bot food</h1><span>Nạp ảnh đơn hàng → danh sách món & tổng tiền</span></header>
+<header><h1>🍜 Bot food</h1><span>Nạp ảnh đơn hàng → danh sách món & tổng tiền</span><a href="/menus" style="margin-left:auto;color:var(--accent);text-decoration:none;font-size:14px">✏️ Sửa ô menu</a></header>
 <main>
   <section class="card">
     <h2>Ảnh đơn hàng</h2>
