@@ -892,12 +892,10 @@
           295,
           319
         ],
-        "name": "CƠM KIM CHI THỊT XÀO",
-        "price_raw": "35K",
-        "price_vnd": 35000,
-        "price_options_vnd": [
-          35000
-        ]
+        "name": "CANH CÁ CHUA TRỨNG",
+        "price_raw": null,
+        "price_vnd": null,
+        "price_options_vnd": []
       },
       {
         "cell_id": 3,
@@ -1225,6 +1223,288 @@
         "price_vnd": 15000,
         "price_options_vnd": [
           15000
+        ]
+      }
+    ]
+  },
+  {
+    "image": "image11.jpg",
+    "layout": {
+      "method": "yolo",
+      "rows": 4,
+      "cols": 4
+    },
+    "cells": [
+      {
+        "cell_id": 1,
+        "row": 1,
+        "col": 1,
+        "bbox": [
+          15,
+          255,
+          360,
+          678
+        ],
+        "name": "Bánh tráng trộn sợi full topping",
+        "price_raw": "20k",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 2,
+        "row": 1,
+        "col": 2,
+        "bbox": [
+          360,
+          245,
+          706,
+          682
+        ],
+        "name": "Bánh tráng trộn dẻo full topping",
+        "price_raw": "25k",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
+        ]
+      },
+      {
+        "cell_id": 3,
+        "row": 1,
+        "col": 3,
+        "bbox": [
+          706,
+          255,
+          1049,
+          664
+        ],
+        "name": "Bánh tráng cuộn đỏ truyền thống",
+        "price_raw": "22k",
+        "price_vnd": 22000,
+        "price_options_vnd": [
+          22000
+        ]
+      },
+      {
+        "cell_id": 4,
+        "row": 1,
+        "col": 4,
+        "bbox": [
+          1049,
+          254,
+          1391,
+          676
+        ],
+        "name": "Bánh tráng cuộn dẻo truyền thống",
+        "price_raw": "22k",
+        "price_vnd": 22000,
+        "price_options_vnd": [
+          22000
+        ]
+      },
+      {
+        "cell_id": 5,
+        "row": 2,
+        "col": 1,
+        "bbox": [
+          15,
+          678,
+          360,
+          1101
+        ],
+        "name": "Bánh tráng cuộn lòng đào",
+        "price_raw": "20k",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 6,
+        "row": 2,
+        "col": 2,
+        "bbox": [
+          360,
+          682,
+          706,
+          1109
+        ],
+        "name": "Bánh tráng cuộn dẻo mỡ hành",
+        "price_raw": "20k",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 7,
+        "row": 2,
+        "col": 3,
+        "bbox": [
+          706,
+          664,
+          1049,
+          1089
+        ],
+        "name": "Bánh tráng cuộn dẻo bơ",
+        "price_raw": "20k",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 8,
+        "row": 2,
+        "col": 4,
+        "bbox": [
+          1049,
+          676,
+          1391,
+          1101
+        ],
+        "name": "Bánh mì nướng full topping",
+        "price_raw": "20k",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 9,
+        "row": 3,
+        "col": 1,
+        "bbox": [
+          15,
+          1101,
+          360,
+          1522
+        ],
+        "name": "Bánh mì nướng bơ chà bông",
+        "price_raw": "20k",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 10,
+        "row": 3,
+        "col": 2,
+        "bbox": [
+          360,
+          1109,
+          706,
+          1534
+        ],
+        "name": "Bánh mì nướng bơ khô gà",
+        "price_raw": "20k",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 11,
+        "row": 3,
+        "col": 3,
+        "bbox": [
+          706,
+          1089,
+          1049,
+          1523
+        ],
+        "name": "Bánh tráng chấm muối tắc",
+        "price_raw": "20k",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 12,
+        "row": 3,
+        "col": 4,
+        "bbox": [
+          1049,
+          1101,
+          1391,
+          1532
+        ],
+        "name": "Bánh tráng chấm me bơ",
+        "price_raw": "20k",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 13,
+        "row": 4,
+        "col": 1,
+        "bbox": [
+          15,
+          1522,
+          360,
+          1942
+        ],
+        "name": "Bánh tráng dẻo sa tế hành phi",
+        "price_raw": "20k",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 14,
+        "row": 4,
+        "col": 2,
+        "bbox": [
+          360,
+          1534,
+          706,
+          1968
+        ],
+        "name": "Bánh tráng dẻo ớt rim hành phi",
+        "price_raw": "20k",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 15,
+        "row": 4,
+        "col": 3,
+        "bbox": [
+          706,
+          1523,
+          1049,
+          1941
+        ],
+        "name": "Bánh tráng dẻo muối nhuyễn mỡ hành",
+        "price_raw": "20k",
+        "price_vnd": 20000,
+        "price_options_vnd": [
+          20000
+        ]
+      },
+      {
+        "cell_id": 16,
+        "row": 4,
+        "col": 4,
+        "bbox": [
+          1049,
+          1532,
+          1391,
+          1961
+        ],
+        "name": "Bánh tráng dẻo tóp mỡ rim mắm",
+        "price_raw": "25k",
+        "price_vnd": 25000,
+        "price_options_vnd": [
+          25000
         ]
       }
     ]

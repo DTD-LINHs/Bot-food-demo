@@ -414,6 +414,50 @@ ITEM_PROMPT = (
 )
 
 
+REREAD_PROMPT = (
+    "Đây là ảnh cận cảnh quanh MÓN SỐ {cid} trong một poster menu (ảnh món được đánh dấu bằng 4 góc vuông "
+    "hồng và ô số {cid}; dấu do hệ thống vẽ). Nhãn tên/giá của món này nằm ở {side_vi} ảnh món.\n"
+    "Lần đọc trước ra tên '{dup}', nhưng tên đó TRÙNG với một món khác trên cùng poster. Poster này có nhiều "
+    "món tên gần giống nhau, thường CHỈ KHÁC MỘT CHỮ (vd 'cuộn ĐỎ' / 'cuộn DẺO', 'sợi' / 'dẻo', 'BÒ' / 'BƠ'). "
+    "Có thể món này đúng là '{dup}', cũng có thể khác một chữ.\n"
+    "Hãy đọc lại TỪNG CHỮ của nhãn nằm đúng {side_vi} món số {cid} (bỏ qua nhãn của món kề bên), chép ĐÚNG NHƯ IN "
+    "từng ký tự và dấu, không suy đoán theo lần đọc trước. Tên có thể xuống 2-3 dòng: ghép đủ các dòng.\n"
+    "price CHỈ chứa số tiền đúng như in (vd '25K', '20K - 25K'); không có thì null.\n"
+    'Chỉ trả về JSON: {{"name": "...", "price": "... hoặc null"}}'
+)
+
+
+def reread_duplicates_yolo(client: OpenAI, img_bgr, cells: list[dict]) -> None:
+    """YOLO: các ô trùng tên -> đọc lại từng ô bằng ảnh cận cảnh, KHÔNG đưa bản đọc sơ bộ (bản sơ bộ đọc trên
+    ảnh thu nhỏ hay lẫn 2 tên gần giống nhau, vd 'cuộn đỏ' / 'cuộn dẻo', và kéo bước cận cảnh đọc theo)."""
+    groups: dict[str, list[dict]] = {}
+    for c in cells:
+        if c.get("name"):
+            groups.setdefault(_norm_name(c["name"]), []).append(c)
+    dups = [c for g in groups.values() if len(g) > 1 for c in g]
+    if not dups:
+        return
+    h, w = img_bgr.shape[:2]
+    marked, scale = draw_numbered_marks(img_bgr, cells)
+    dishes = {c["cell_id"]: c["dish_bbox"] for c in cells}
+    for c in dups:
+        cid, side = c["cell_id"], c.get("side") if c.get("side") in SIDE_VI else "below"
+        region = directional_region(dishes[cid], side, [d for k, d in dishes.items() if k != cid], w, h)
+        crop = _crop_scaled(marked, scale, region, min_short=900)
+        try:
+            data = _chat_json(client, [
+                {"type": "text", "text": REREAD_PROMPT.format(cid=cid, side_vi=SIDE_VI[side], dup=c["name"])},
+                _img_part(crop),
+            ])
+        except Exception as e:
+            print(f"   [!] Lỗi đọc lại món {cid}: {e}")
+            continue
+        if data.get("name"):
+            if _norm_name(data["name"]) != _norm_name(c["name"]):
+                print(f"   -> Ô {cid}: '{c['name']}' -> '{data['name']}'")
+            _apply_info(c, {"name": data["name"], "price_raw": data.get("price") or c.get("price_raw")})
+
+
 def _chat_json(client: OpenAI, content: list) -> dict:
     resp = client.chat.completions.create(
         model=VLM_MODEL,
@@ -539,7 +583,7 @@ def read_all_marked(client: OpenAI, img_bgr, cells: list[dict], workers: int = 4
         price_raw = data.get("price") if data.get("name") else f.get("price")
         if not name:
             return cid, None
-        return cid, {"name": name, "price_raw": price_raw, "price_vnd": normalize_price_vnd(price_raw)}
+        return cid, {"name": name, "price_raw": price_raw, "price_vnd": normalize_price_vnd(price_raw), "side": side}
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
         return {cid: info for cid, info in ex.map(job, cells) if info is not None}
@@ -698,6 +742,7 @@ def run_for_image(
         mark = cell.get("dish_bbox")
         if cell["cell_id"] in batch:
             _apply_info(cell, batch[cell["cell_id"]])
+            cell["side"] = batch[cell["cell_id"]].get("side")
         else:
             # Chia lưới, hoặc VLM bỏ sót số này: đọc riêng từng ô.
             # Nới mạnh theo chiều dọc (chồng lấn ô kề) vì tên/giá có thể nằm trên hoặc dưới ảnh món
@@ -719,7 +764,8 @@ def run_for_image(
         )
 
     if use_yolo:
-        # Đọc chung cả poster đã tự tránh trùng; đọc lại bằng crop nhỏ chỉ làm sai thêm -> chỉ cảnh báo
+        # Ô trùng tên: đọc lại cận cảnh không neo vào bản sơ bộ; còn trùng thì cảnh báo để kiểm tra tay
+        reread_duplicates_yolo(client, img, cells)
         names = [_norm_name(c["name"]) for c in cells if c.get("name")]
         dup = sorted({n for n in names if names.count(n) > 1})
         if dup:
@@ -733,6 +779,7 @@ def run_for_image(
 
     for c in cells:
         c.pop("dish_bbox", None)  # chỉ dùng nội bộ, giữ format output gọn
+        c.pop("side", None)
     return {"image": img_path.name, "layout": layout, "cells": cells}
 
 
@@ -745,34 +792,42 @@ def cell_price_options(cell: dict) -> list[int]:
 
 
 if __name__ == "__main__":
+    # python grid_extract.py                 -> setup lại TẤT CẢ poster trong data/posters/ (ghi đè menus.json)
+    # python grid_extract.py image12.jpg ... -> chỉ setup các poster này, GỘP vào menus.json (menu khác giữ nguyên)
+    import sys
+
     if not os.environ.get("OPENAI_API_KEY"):
         raise RuntimeError("Thiếu biến môi trường OPENAI_API_KEY")
 
     base_dir = Path(__file__).resolve().parent
+    posters_dir = base_dir / "data" / "posters"
+    menus_path = base_dir / "menus.json"
     cache_path = base_dir / "grid_layouts_cache.json"
     layout_cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
 
+    only = [Path(a).name for a in sys.argv[1:]]
+    if only:
+        missing = [f for f in only if not (posters_dir / f).exists()]
+        if missing:
+            raise SystemExit(f"Không thấy trong data/posters/: {missing}")
+        files = only
+    else:
+        files = sorted((p.name for p in posters_dir.iterdir() if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}),
+                       key=lambda n: (len(n), n))
+
     client = OpenAI()
-
-    # Test thử 2–3 ảnh trước (vd: image1.jpg, image6.jpg, image8.jpg)
-    test_files = ["image1.jpg", "image2.jpg", "image3.jpg", "image4.jpg", "image5.jpg", "image6.jpg", "image7.jpg", "image8.jpg", "image9.jpg", "image10.jpg"]
-    all_out = []
-    for fname in test_files:
-        p = base_dir / "data" / "posters" / fname
-        if not p.exists():
-            continue
+    new = {}
+    for fname in files:
         print(f"Đang xử lý {fname}...")
-        res = run_for_image(
-            client,
-            p,
-            layout_cache=layout_cache,
-            vis_out=base_dir / "outputs" / "vis_debug" / f"grid_{fname}",
-        )
+        res = run_for_image(client, posters_dir / fname, layout_cache=layout_cache,
+                            vis_out=base_dir / "outputs" / "vis_debug" / f"grid_{fname}")
         print(f"-> Layout: {res['layout']} | Số ô: {len(res['cells'])}")
-        all_out.append(res)
+        for c in res["cells"]:
+            print(f"   #{c['cell_id']:>2} {c['name']} | {c['price_raw']}")
+        new[fname] = res
 
+    old = json.loads(menus_path.read_text(encoding="utf-8")) if (only and menus_path.exists()) else []
+    merged = [new.pop(m["image"], m) for m in old] + list(new.values())
     cache_path.write_text(json.dumps(layout_cache, ensure_ascii=False, indent=2), encoding="utf-8")
-    (base_dir / "menus.json").write_text(
-        json.dumps(all_out, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-    print("Xong!")
+    menus_path.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Xong! menus.json có {len(merged)} menu. Kiểm tra tên/giá ở trên, sai thì sửa thẳng trong menus.json.")

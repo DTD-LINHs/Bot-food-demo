@@ -51,26 +51,28 @@ bot_food_demo/
 
 ## 3. Setup menu (mỗi menu làm 1 lần)
 
+Thêm một menu mới:
+
+1. Chép ảnh menu gốc (chưa đánh dấu) vào `data/posters/`, ví dụ `image12.jpg`.
+2. Chạy:
+
 ```bash
-python grid_extract.py
+python grid_extract.py image12.jpg
 ```
 
-Script đọc từng ảnh trong `data/posters/`. YOLO tìm vị trí các ô món, sau đó GPT đọc tên món và giá trong từng ô.
-Kết quả được ghi vào `menus.json`.
-Ảnh kiểm tra được lưu ở `outputs/vis_debug/grid_*.jpg`, mỗi ô có khung xanh và số thứ tự.
+Script chỉ xử lý ảnh này, mất khoảng 1 phút. YOLO tìm vị trí các ô món, sau đó GPT đọc tên món và giá trong từng ô.
+Kết quả được **gộp** vào `menus.json`, các menu khác giữ nguyên.
+Script in ra tên và giá từng ô. Ảnh kiểm tra được lưu ở `outputs/vis_debug/grid_image12.jpg`, mỗi ô có khung xanh và số thứ tự.
 
-Thêm menu mới:
+Chạy `python grid_extract.py` không kèm tên file thì script setup lại **tất cả** poster và **ghi đè** `menus.json`. Lệnh này mất vài phút, và các chỗ đã sửa tay sẽ bị mất.
 
-1. Chép ảnh menu gốc vào `data/posters/`.
-2. Thêm tên file vào danh sách `test_files` ở cuối [grid_extract.py](grid_extract.py).
-3. Chạy lại lệnh trên.
+**Nếu tên hoặc giá bị đọc sai:**
 
-Lưu ý:
+- Mở `menus.json`, tìm `"image": "image12.jpg"`, sửa thẳng `name` hoặc `price_raw` / `price_vnd` / `price_options_vnd` của ô bị sai. Số ô (`cell_id`) khớp với số trong ảnh kiểm tra.
+- Không cần tắt bật lại `app.py`: lần tính tiền tiếp theo sẽ tự nạp lại `menus.json`.
+- Hai ô bị đọc ra cùng tên thì script tự đọc lại riêng hai ô đó. Nếu vẫn trùng, script in cảnh báo `[!] Tên món trùng`, khi đó sửa tay như trên.
 
-- Lệnh này **ghi đè** `menus.json`, nên hãy sao lưu file đó trước khi chạy.
-- Hiện file đã có từ điển của 9 menu mẫu và đã được kiểm tra. Không thêm menu mới thì **bỏ qua bước này**.
-- Hãy mở file JSON xem lại tên món và giá. GPT thỉnh thoảng sai một dấu (ví dụ CUỘN và CUỐN). Có thể sửa thẳng trong file.
-- Ảnh poster phải giữ nguyên trong `data/posters/`. Bước đọc đơn cần ảnh gốc để so với ảnh khách gửi.
+Lưu ý: ảnh poster phải giữ nguyên trong `data/posters/`. Bước đọc đơn cần ảnh gốc để so với ảnh khách gửi.
 
 ## 4. Đọc đơn hàng
 

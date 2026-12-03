@@ -25,7 +25,7 @@ from dotenv import load_dotenv
 load_dotenv(Path(__file__).resolve().parent / ".env")
 
 from read_list import read_list_order
-from read_marks import MIN_INLIERS, MenuIndex, read_order
+from read_marks import MENU_JSON, MIN_INLIERS, MenuIndex, read_order
 
 BASE_DIR = Path(__file__).resolve().parent
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".webp"}
@@ -57,11 +57,16 @@ def _get_client() -> OpenAI:
     return _client
 
 
+_index_mtime: float | None = None
+
+
 def _get_index() -> MenuIndex:
-    """Nạp từ điển menu + poster 1 lần, dùng lại cho mọi đơn."""
-    global _index
-    if _index is None:
-        _index = MenuIndex()
+    """Nạp từ điển menu + poster, dùng lại cho mọi đơn. Tự nạp lại khi menus.json thay đổi
+    (thêm menu mới / sửa tay tên, giá) -> không phải tắt bật lại app.py."""
+    global _index, _index_mtime
+    mtime = MENU_JSON.stat().st_mtime
+    if _index is None or mtime != _index_mtime:
+        _index, _index_mtime = MenuIndex(), mtime
     return _index
 
 
